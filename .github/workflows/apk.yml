@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: unzip -q HM-Share.zip
+      - run: sed -i 's/signingConfigs.release$/signingConfigs.debug/' localsend-1.19.1/app/android/app/build.gradle
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -15,9 +16,9 @@ jobs:
           flutter-version: '3.41.9'
       - run: flutter pub get
         working-directory: localsend-1.19.1/app
-      - run: flutter build apk --debug --target-platform android-arm64
+      - run: flutter build apk --release --target-platform android-arm64 --split-per-abi
         working-directory: localsend-1.19.1/app
       - uses: actions/upload-artifact@v6
         with:
           name: HM-Share-APK
-          path: localsend-1.19.1/app/build/app/outputs/flutter-apk/app-debug.apk
+          path: localsend-1.19.1/app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
